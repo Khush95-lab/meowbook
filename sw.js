@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
   if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return e.respondWith(keep(FONTS,e.request));
   if(u.origin!=location.origin||!u.href.startsWith(self.registration.scope))return;
   if(e.request.mode=='navigate'&&u.href.split(/[?#]/)[0].replace(/index\.html$/,'')==PAGE)e.respondWith(page(e.request));
-  else if(u.pathname.includes('/img/'))e.respondWith(keep(IMGS,e.request));
+  else if(/\/(img|lib)\//.test(u.pathname))e.respondWith(keep(IMGS,e.request));
   else if(CORE.some(x=>x!='./'&&u.pathname.endsWith('/'+x)))e.respondWith(keep(SHELL,e.request))});
 // the page sends its photo list: save new photos for offline use, drop ones no longer used
 self.addEventListener('message',e=>{if(e.data?.imgs)e.waitUntil((async()=>{const c=await caches.open(IMGS),want=new Set(e.data.imgs),have=new Set((await c.keys()).map(r=>r.url));
